@@ -1,0 +1,7 @@
+int mathScore = 85;
+int scienceScore = 90;
+int total = mathScore + scienceScore;
+print(total);
+
+float average = 175.0 / 2.0;
+print(average);

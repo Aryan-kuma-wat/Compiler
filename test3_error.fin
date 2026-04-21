@@ -1,0 +1,9 @@
+# FinScript Example: Semantic Error Check
+int a = 10;
+float b = 2.5;
+
+# This should throw an error because 'c' is not declared yet
+c = a + 5;
+
+# This is invalid
+int d = a + b;  # float assigned to int (unless we permitted implicit cast down, which we didn't)

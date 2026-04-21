@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinScript Compiler Interactive Pipeline</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="topbar">
+            <h1>⚙️ FinScript Compiler</h1>
+            <p>An End-to-End LLVM Execution Engine via Python</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Side: Code Editor -->
+            <section class="panel editor-panel">
+                <div class="panel-header">
+                    <h2>Source Code (.fin)</h2>
+                    <div class="actions">
+                        <button id="btnLoadExample" class="btn-secondary">Load Example</button>
+                        <button id="btnCompile" class="btn-primary">▶ Compile & Run</button>
+                    </div>
+                </div>
+                <div class="editor-wrapper">
+                    <!-- Textarea acting as simple editor -->
+                    <textarea id="codeEditor" spellcheck="false" placeholder="Write FinScript code here...&#10;&#10;int main = 10;&#10;print(main);"></textarea>
+                </div>
+            </section>
+
+            <!-- Right Side: Outputs -->
+            <section class="panel output-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="tab-tokens">Lexer (Tokens)</button>
+                    <button class="tab-btn" data-target="tab-ast">Parser (AST)</button>
+                    <button class="tab-btn" data-target="tab-ir">Codegen (LLVM IR)</button>
+                    <button class="tab-btn" data-target="tab-output">Execution Output</button>
+                </div>
+                
+                <div class="tab-content-container">
+                    <div id="errorBanner" class="error-banner hidden"></div>
+                    
+                    <div id="tab-tokens" class="tab-content active">
+                        <div class="code-view" id="viewTokens">Click compile to see lexical tokens...</div>
+                    </div>
+                    <div id="tab-ast" class="tab-content">
+                        <pre class="code-view" id="viewAst">Click compile to see the Abstract Syntax Tree...</pre>
+                    </div>
+                    <div id="tab-ir" class="tab-content">
+                        <pre class="code-view" id="viewIr">Click compile to see LLVM Intermediate Representation...</pre>
+                    </div>
+                    <div id="tab-output" class="tab-content">
+                        <div class="terminal-view">
+                            <span class="prompt">$ ./finscript.exe</span>
+                            <pre id="viewOutput"></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script linking -->
+    <script src="./script.js"></script>
+</body>
+</html>

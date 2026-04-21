@@ -1,0 +1,218 @@
+:root {
+    --bg-color: #0f172a;
+    --panel-bg: #1e293b;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --secondary-color: #475569;
+    --secondary-hover: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --error-color: #ef4444;
+    --success-color: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.topbar {
+    padding: 15px 30px;
+    background-color: var(--panel-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.topbar p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Main Layout */
+.workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-right: 1px solid var(--border-color);
+}
+
+.panel:last-child {
+    border-right: none;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #141c2c;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h2 {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+}
+
+/* Buttons */
+.actions { display: flex; gap: 10px; }
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    color: #fff;
+}
+
+.btn-primary { background-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-secondary { background-color: var(--secondary-color); }
+.btn-secondary:hover { background-color: var(--secondary-hover); }
+
+/* Editor */
+.editor-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#codeEditor {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    background-color: #1e293b;
+    color: #f8fafc;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    padding: 20px;
+    border: none;
+    outline: none;
+}
+
+/* Output Panels */
+.tabs {
+    display: flex;
+    background-color: #141c2c;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 12px 0;
+    border-radius: 0;
+}
+
+.tab-btn:hover { background-color: #1e293b; }
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    background-color: #1e293b;
+}
+
+.tab-content-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.tab-content {
+    display: none;
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.tab-content.active { display: block; }
+
+/* Code Views */
+.code-view {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+}
+
+.token-badge {
+    display: inline-block;
+    background: #334155;
+    color: #60a5fa;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    border: 1px solid #475569;
+}
+
+.token-val { color: #f43f5e; margin-left: 5px; }
+
+/* Error Banner */
+.error-banner {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-bottom: 1px solid var(--error-color);
+    color: #fca5a5;
+    padding: 10px 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+}
+.error-banner.hidden { display: none; }
+
+/* Terminal Output Style */
+.terminal-view {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 200px;
+    font-family: 'Fira Code', monospace;
+}
+.terminal-view .prompt { color: #22c55e; margin-right: 10px; }
+.terminal-view pre {
+    color: #f8fafc;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}

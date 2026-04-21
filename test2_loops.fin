@@ -1,0 +1,12 @@
+# FinScript Example: While Loop and If-Else
+int counter = 0;
+int max = 5;
+
+while (counter < max) {
+    if (counter == 2) {
+        print(999);
+    } else {
+        print(counter);
+    }
+    counter = counter + 1;
+}
