@@ -4,7 +4,6 @@ from ast_nodes import *
 class LLVMCodeGenerator:
     def __init__(self):
         # Initialize LLVM
-        binding.initialize()
         binding.initialize_native_target()
         binding.initialize_native_asmprinter()
 
