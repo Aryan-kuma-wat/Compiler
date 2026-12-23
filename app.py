@@ -142,4 +142,4 @@ def compile_code():
 if __name__ == "__main__":
     # Create static folder safely inside app dir if missing
     os.makedirs("static", exist_ok=True)
-    app.run(debug=True, port=5000)
+    app.run(port=5000)
